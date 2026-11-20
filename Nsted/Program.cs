@@ -36,8 +36,8 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
 // Legger til autorisasjonstjenester.
 builder.Services.AddAuthorization();
 
-// Legger til støtte for Razor Pages.
-builder.Services.AddRazorPages();
+// Legger til støtte for MVC.
+builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
 
@@ -69,9 +69,6 @@ app.UseRouting();
 // Aktiverer autentisering og autorisasjon.
 app.UseAuthentication();
 app.UseAuthorization();
-
-// Konfigurerer Razor Pages-ruter.
-app.MapRazorPages();
 
 // Konfigurerer standardkontrolleren og kontrollerens handlinger.
 app.MapControllerRoute(
