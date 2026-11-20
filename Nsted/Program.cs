@@ -51,11 +51,15 @@ app.Use(async (context, next) =>
     
     await next();
 });
-// Håndterer feil og unntak, og omdiriger til feilsiden.
-app.UseExceptionHandler("/Home/Error");
 
-// Aktiverer HSTS (HTTP Strict Transport Security) for sikrere kommunikasjon over HTTPS.
-app.UseHsts();
+if (!app.Environment.IsDevelopment())
+{
+    // Håndterer feil og unntak, og omdirigerer til feilsiden.
+    app.UseExceptionHandler("/Home/Error");
+
+    // Aktiverer HSTS (HTTP Strict Transport Security) for sikrere kommunikasjon over HTTPS.
+    app.UseHsts();
+}
 
 // Utfører HTTPS-omdirigering.
 app.UseHttpsRedirection();
