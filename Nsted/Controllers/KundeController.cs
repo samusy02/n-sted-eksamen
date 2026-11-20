@@ -76,6 +76,7 @@ namespace Nsted.Controllers
         }
 
         // Behandler forespørselen for å slette en kunde.
+        [HttpPost]
         public IActionResult Delete(int id)
         {
             var kunde = nstedDbContext.Kunder.FirstOrDefault(k => k.KundeId == id);
