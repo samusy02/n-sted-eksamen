@@ -54,8 +54,11 @@
                 <td style="font-size: 15px;">@registrering.ServiceSkjema</td>
                 <td style="text-align: center;">
                     <!-- Knapp som sletter registreringsskjema fra systemet.-->
-                    <a href="@Url.Action("DeleteRegistrering", "Ansatt", new { id = registrering.RegistreringId })" class="btn btn-danger"
-                       onclick="return confirmDeletion('@registrering.RegistreringId');">Slett</a>
+                    <form asp-controller="Ansatt" asp-action="DeleteRegistrering" asp-route-id="@registrering.RegistreringId"
+                          method="post" class="d-inline"
+                          onsubmit="return confirmDeletion('@registrering.RegistreringId');">
+                        <button type="submit" class="btn btn-danger">Slett</button>
+                    </form>
                 </td>
             </tr>
         }

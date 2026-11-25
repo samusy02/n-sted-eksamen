@@ -147,6 +147,7 @@ namespace Nsted.Controllers
         }
 
         // Sletter Registreringsskjema
+        [HttpPost]
         public IActionResult DeleteRegistrering(int id)
         {
             var registrering = nstedDbContext.Registreringer.FirstOrDefault(r => r.RegistreringId == id);
@@ -162,6 +163,7 @@ namespace Nsted.Controllers
 
 
         // Sletter serviceskjema
+        [HttpPost]
         public IActionResult DeleteServiceskjema(int id)
         {
             var serviceSkjema = nstedDbContext.ServiceSkjemas.FirstOrDefault(s => s.ServiceSkjemaId == id);
