@@ -29,12 +29,6 @@ namespace Nsted.Controllers
             return View();
         }
 
-        // Viser siden for arbeidsdokument.
-        public IActionResult Arbeidsdokument()
-        {
-            return View();
-        }
-
         // Behandler feil som oppstår på nettstedet.
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error()

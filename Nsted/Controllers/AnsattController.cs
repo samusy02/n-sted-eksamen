@@ -38,12 +38,6 @@ namespace Nsted.Controllers
             return View();
         }
 
-        // Vis arbeidsdokumentsiden
-        public IActionResult Arbeidsdokument()
-        {
-            return View();
-        }
-
         // Vis skjema for ny service
         public IActionResult NyService()
         {
