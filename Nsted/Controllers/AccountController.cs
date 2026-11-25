@@ -114,7 +114,7 @@ public class AccountController : Controller
         return View(model);
     }
 
-[HttpPost]
+    [HttpPost]
     public async Task<IActionResult> Logout()
     {
         // Logg ut brukeren og redirect til innloggingssiden
