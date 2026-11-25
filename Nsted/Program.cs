@@ -36,8 +36,8 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
 // Legger til autorisasjonstjenester.
 builder.Services.AddAuthorization();
 
-// Legger til støtte for Razor Pages.
-builder.Services.AddRazorPages();
+// Legger til stÃ¸tte for MVC.
+builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
 
@@ -51,16 +51,20 @@ app.Use(async (context, next) =>
     
     await next();
 });
-// Håndterer feil og unntak, og omdiriger til feilsiden.
-app.UseExceptionHandler("/Home/Error");
 
-// Aktiverer HSTS (HTTP Strict Transport Security) for sikrere kommunikasjon over HTTPS.
-app.UseHsts();
+if (!app.Environment.IsDevelopment())
+{
+    // HÃ¥ndterer feil og unntak, og omdirigerer til feilsiden.
+    app.UseExceptionHandler("/Home/Error");
 
-// Utfører HTTPS-omdirigering.
+    // Aktiverer HSTS (HTTP Strict Transport Security) for sikrere kommunikasjon over HTTPS.
+    app.UseHsts();
+}
+
+// UtfÃ¸rer HTTPS-omdirigering.
 app.UseHttpsRedirection();
 
-// Aktiverer støtte for statiske filer som CSS, JavaScript, bilder, etc.
+// Aktiverer stÃ¸tte for statiske filer som CSS, JavaScript, bilder, etc.
 app.UseStaticFiles();
 
 // Setter opp ruting for applikasjonen.
@@ -69,9 +73,6 @@ app.UseRouting();
 // Aktiverer autentisering og autorisasjon.
 app.UseAuthentication();
 app.UseAuthorization();
-
-// Konfigurerer Razor Pages-ruter.
-app.MapRazorPages();
 
 // Konfigurerer standardkontrolleren og kontrollerens handlinger.
 app.MapControllerRoute(

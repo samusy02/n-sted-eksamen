@@ -38,12 +38,6 @@ namespace Nsted.Controllers
             return View();
         }
 
-        // Vis arbeidsdokumentsiden
-        public IActionResult Arbeidsdokument()
-        {
-            return View();
-        }
-
         // Vis skjema for ny service
         public IActionResult NyService()
         {
@@ -60,7 +54,7 @@ namespace Nsted.Controllers
 
         // Håndter innsending av skjema for ny kunde og registrering
         [HttpPost]
-        public IActionResult HandleFormSubmission(Kunde kunde, Registrering registrering)
+        public IActionResult NyKundeOgRegistrering(Kunde kunde, Registrering registrering)
         {
             nstedDbContext.Kunder.Add(kunde);
             nstedDbContext.SaveChanges(); // Lagre kunden for å få KundeId
@@ -74,7 +68,7 @@ namespace Nsted.Controllers
 
         // Håndter innsending av skjema for eksisterende kunde og registrering
         [HttpPost]
-        public IActionResult HandleFormSubmission2(Registrering registrering, int kundeId)
+        public IActionResult NyRegistreringForEksisterendeKunde(Registrering registrering, int kundeId)
         {
             if (kundeId <= 0)
             {
@@ -88,6 +82,7 @@ namespace Nsted.Controllers
         }
 
         // Opprett et nytt servicekjema
+        [HttpPost]
         public IActionResult CreateServiceSkjema(ServiceSkjema serviceSkjema, int kundeId)
         {
             if (kundeId <= 0)
@@ -101,6 +96,7 @@ namespace Nsted.Controllers
         }
 
         // Generer en unik ordrenummer
+        [HttpPost]
         public IActionResult GenerateUniqueOrderNumber()
         {
             int uniqueOrderNumber;
@@ -114,6 +110,7 @@ namespace Nsted.Controllers
         }
 
         // Behandle innsending av skjema for ny kunde og service
+        [HttpPost]
         public IActionResult NyKundeOgService(Kunde kunde, ServiceSkjema serviceSkjema)
         {
             nstedDbContext.Kunder.Add(kunde);
@@ -128,25 +125,8 @@ namespace Nsted.Controllers
             return RedirectToAction("ListServiceSkjema");
         }
 
-        // Slett registrering og tilhørende kundeinformasjon
-        public IActionResult Delete(int id)
-        {
-            var registrering = nstedDbContext.Registreringer.FirstOrDefault(r => r.RegistreringId == id);
-
-            if (registrering != null)
-            {
-                var kundeId = registrering.KundeId;
-                var kunde = nstedDbContext.Kunder.FirstOrDefault(k => k.KundeId == kundeId);
-
-                nstedDbContext.Registreringer.Remove(registrering);
-
-                nstedDbContext.SaveChanges();
-            }
-
-            return RedirectToAction("ListRegistrering");
-        }
-
         // Sletter Registreringsskjema
+        [HttpPost]
         public IActionResult DeleteRegistrering(int id)
         {
             var registrering = nstedDbContext.Registreringer.FirstOrDefault(r => r.RegistreringId == id);
@@ -162,6 +142,7 @@ namespace Nsted.Controllers
 
 
         // Sletter serviceskjema
+        [HttpPost]
         public IActionResult DeleteServiceskjema(int id)
         {
             var serviceSkjema = nstedDbContext.ServiceSkjemas.FirstOrDefault(s => s.ServiceSkjemaId == id);
@@ -383,6 +364,7 @@ namespace Nsted.Controllers
             return View("OversiktServiceSkjema", updatedServiceSkjema);
         }
 
+[HttpPost]
         public IActionResult FullførService(int id)
         {
             // Finn service-skjemaet basert på ID

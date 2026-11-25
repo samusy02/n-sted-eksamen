@@ -32,7 +32,7 @@
         <!-- Itererer gjennom hvert Kunde-objekt i modellen. -->
         @foreach (var kunde in Model)
         {
-            <tr>
+                 <tr>
                 <!-- Setter verdier i cellene basert på Kunde-objektets egenskaper. -->
                 <td style="font-size: 20px;">@kunde.KundeId </td>
                 <td style="font-size: 15px;">@kunde.Fornavn</td>
@@ -42,10 +42,13 @@
                 <td style="font-size: 15px;">@kunde.Adresse</td>
                 <td style="font-size: 15px;">@kunde.Registrert</td>
                 <td style="text-align: center;">
-                    <!-- Oppretter lenker/knapper for å redigere og slette Kunde-objekt fra tabellen.  -->
+                    <!-- Oppretter lenke for å redigere og skjema for å slette Kunde-objekt fra tabellen. -->
                     <a href="@Url.Action("Edit", "Kunde", new { id = kunde.KundeId })" class="btn btn-primary">Rediger</a>
-                    <a href="@Url.Action("Delete", "Kunde", new { id = kunde.KundeId })" class="btn btn-danger"
-                       onclick="return confirmDeletion('@kunde.Fornavn','@kunde.Etternavn');">Slett</a>
+                    <form asp-controller="Kunde" asp-action="Delete" asp-route-id="@kunde.KundeId"
+                          method="post" class="d-inline"
+                          onsubmit="return confirmDeletion('@kunde.Fornavn','@kunde.Etternavn');">
+                        <button type="submit" class="btn btn-danger">Slett</button>
+                    </form>
                 </td>
             </tr>
         }
