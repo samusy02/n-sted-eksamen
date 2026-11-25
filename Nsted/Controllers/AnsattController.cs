@@ -128,24 +128,6 @@ namespace Nsted.Controllers
             return RedirectToAction("ListServiceSkjema");
         }
 
-        // Slett registrering og tilhørende kundeinformasjon
-        public IActionResult Delete(int id)
-        {
-            var registrering = nstedDbContext.Registreringer.FirstOrDefault(r => r.RegistreringId == id);
-
-            if (registrering != null)
-            {
-                var kundeId = registrering.KundeId;
-                var kunde = nstedDbContext.Kunder.FirstOrDefault(k => k.KundeId == kundeId);
-
-                nstedDbContext.Registreringer.Remove(registrering);
-
-                nstedDbContext.SaveChanges();
-            }
-
-            return RedirectToAction("ListRegistrering");
-        }
-
         // Sletter Registreringsskjema
         [HttpPost]
         public IActionResult DeleteRegistrering(int id)
