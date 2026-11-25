@@ -8,6 +8,7 @@ namespace Nsted.Controllers
 {
     // Autorisasjon kreves for å få tilgang til metoder i denne kontrolleren.
     [Authorize]
+    [Route("kunder")]
     public class KundeController : Controller
     {
         private readonly NstedDbContext nstedDbContext;
@@ -19,13 +20,14 @@ namespace Nsted.Controllers
         }
 
         // Viser siden for å legge til en ny kunde.
+        [HttpGet("ny")]
         public IActionResult Add()
         {
             return View();
         }
 
         // Behandler forespørselen for å legge til en ny kunde.
-        [HttpPost]
+        [HttpPost("ny")]
         public IActionResult Add(Kunde kunde)
         {
             nstedDbContext.Add(kunde);
@@ -35,6 +37,7 @@ namespace Nsted.Controllers
         }
 
         // Viser siden for å redigere en eksisterende kunde.
+        [HttpGet("{id:int}/rediger")]
         public IActionResult Edit(int id)
         {
             var kunde = nstedDbContext.Kunder.FirstOrDefault(k => k.KundeId == id);
@@ -48,7 +51,7 @@ namespace Nsted.Controllers
         }
 
         // Behandler forespørselen for å oppdatere en eksisterende kunde.
-        [HttpPost]
+        [HttpPost("{id:int}/rediger")]
         public IActionResult Edit(int id, Kunde kunde)
         {
             if (id != kunde.KundeId)
@@ -76,7 +79,7 @@ namespace Nsted.Controllers
         }
 
         // Behandler forespørselen for å slette en kunde.
-        [HttpPost]
+        [HttpPost("{id:int}/slett")]
         public IActionResult Delete(int id)
         {
             var kunde = nstedDbContext.Kunder.FirstOrDefault(k => k.KundeId == id);
@@ -91,6 +94,7 @@ namespace Nsted.Controllers
         }
 
         // Viser en liste over alle kunder.
+        [HttpGet("")]
         public IActionResult List()
         {
             var kunder = nstedDbContext.Kunder.ToList();
