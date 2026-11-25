@@ -88,6 +88,7 @@ namespace Nsted.Controllers
         }
 
         // Opprett et nytt servicekjema
+        [HttpPost]
         public IActionResult CreateServiceSkjema(ServiceSkjema serviceSkjema, int kundeId)
         {
             if (kundeId <= 0)
@@ -101,6 +102,7 @@ namespace Nsted.Controllers
         }
 
         // Generer en unik ordrenummer
+        [HttpPost]
         public IActionResult GenerateUniqueOrderNumber()
         {
             int uniqueOrderNumber;
@@ -114,6 +116,7 @@ namespace Nsted.Controllers
         }
 
         // Behandle innsending av skjema for ny kunde og service
+        [HttpPost]
         public IActionResult NyKundeOgService(Kunde kunde, ServiceSkjema serviceSkjema)
         {
             nstedDbContext.Kunder.Add(kunde);
@@ -367,6 +370,7 @@ namespace Nsted.Controllers
             return View("OversiktServiceSkjema", updatedServiceSkjema);
         }
 
+[HttpPost]
         public IActionResult FullførService(int id)
         {
             // Finn service-skjemaet basert på ID
