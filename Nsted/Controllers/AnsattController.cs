@@ -60,7 +60,7 @@ namespace Nsted.Controllers
 
         // Håndter innsending av skjema for ny kunde og registrering
         [HttpPost]
-        public IActionResult HandleFormSubmission(Kunde kunde, Registrering registrering)
+        public IActionResult NyKundeOgRegistrering(Kunde kunde, Registrering registrering)
         {
             nstedDbContext.Kunder.Add(kunde);
             nstedDbContext.SaveChanges(); // Lagre kunden for å få KundeId
@@ -74,7 +74,7 @@ namespace Nsted.Controllers
 
         // Håndter innsending av skjema for eksisterende kunde og registrering
         [HttpPost]
-        public IActionResult HandleFormSubmission2(Registrering registrering, int kundeId)
+        public IActionResult NyRegistreringForEksisterendeKunde(Registrering registrering, int kundeId)
         {
             if (kundeId <= 0)
             {
