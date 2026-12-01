@@ -30,6 +30,11 @@ namespace Nsted.Controllers
         [HttpPost("ny")]
         public IActionResult Add(Kunde kunde)
         {
+            if (!ModelState.IsValid)
+            {
+                return View(kunde);
+            }
+
             nstedDbContext.Add(kunde);
             nstedDbContext.SaveChanges();
 
@@ -57,6 +62,11 @@ namespace Nsted.Controllers
             if (id != kunde.KundeId)
             {
                 return BadRequest();
+            }
+
+            if (!ModelState.IsValid)
+            {
+                return View(kunde);
             }
 
             var existingKunde = nstedDbContext.Kunder.FirstOrDefault(k => k.KundeId == id);
