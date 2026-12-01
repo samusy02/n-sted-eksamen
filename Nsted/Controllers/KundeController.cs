@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Nsted.Data;
 using Nsted.Models;
 using System.Linq;
+using Microsoft.EntityFrameworkCore;
 
 namespace Nsted.Controllers
 {
@@ -116,9 +117,18 @@ namespace Nsted.Controllers
 
         // Viser en liste over alle kunder.
         [HttpGet("")]
-        public IActionResult List()
+        public IActionResult List(string? sok)
         {
-            var kunder = nstedDbContext.Kunder.ToList();
+            // Uten søk: hent alle kunder med LINQ. Med søk: parameterisert SQL-spørring.
+            // FromSqlInterpolated gjør {verdiene} om til SQL-parametre, så søketeksten aldri
+            // limes direkte inn i SQL-strengen. Det beskytter mot SQL injection.
+            var kunder = string.IsNullOrWhiteSpace(sok)
+                ? nstedDbContext.Kunder.ToList()
+                : nstedDbContext.Kunder
+                    .FromSqlInterpolated($"SELECT * FROM Kunder WHERE Fornavn LIKE {"%" + sok + "%"} OR Etternavn LIKE {"%" + sok + "%"} OR Email LIKE {"%" + sok + "%"}")
+                    .ToList();
+
+            ViewData["Sok"] = sok;
             return View(kunder);
         }
     }
