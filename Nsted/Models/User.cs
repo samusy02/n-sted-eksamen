@@ -13,5 +13,8 @@
 
         /// Hashet versjon av brukerens passord. Dette sikrer at passordet lagres på en sikker måte i databasen.
         public string PasswordHash { get; set; }
+
+        /// Brukerens rolle: "Admin" (kan registrere nye brukere) eller "Ansatt".
+        public string Role { get; set; } = "Ansatt";
     }
 }
