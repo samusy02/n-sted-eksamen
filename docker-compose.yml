@@ -1,0 +1,33 @@
+# Starter hele løsningen: MariaDB-database + Nsted-webappen.
+# Bruk: docker compose up --build   →   åpne http://localhost:8080
+services:
+  db:
+    image: mariadb:11
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_PASSWORD:-nosted-db-passord}
+      MARIADB_DATABASE: NstedDb
+    volumes:
+      - nsted-db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  web:
+    build:
+      context: .
+      dockerfile: Nsted/Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ConnectionStrings__DefaultConnection: "server=db;port=3306;database=NstedDb;user=root;password=${DB_PASSWORD:-nosted-db-passord};"
+      Admin__Email: ${ADMIN_EMAIL:-admin@nosted.no}
+      Admin__Password: ${ADMIN_PASSWORD:-Admin12345}
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  nsted-db-data:
