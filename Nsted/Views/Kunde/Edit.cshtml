@@ -1,7 +1,7 @@
 ﻿<!-- Redigering av kundeinformasjon siden. -->
 
 <!-- Definerer modellen for dette Razor-viewet som et Kunde-objekt. -->
-@model Nsted.Models.Kunde 
+@model Nsted.Models.KundeViewModel 
 
 @{
     <!-- Setter tittelvisningen til "Rediger kunde". -->
@@ -13,9 +13,6 @@
 
 <!-- HTML-skjema for redigering av kundeinformasjon, som sender data til "Edit" metoden i Kundekontrolleren. -->
 <form asp-action="Edit" method="post"> 
-
-    <!-- Skjult inputfelt for KundeId. -->
-    <input type="hidden" asp-for="KundeId" /> 
 
     <!-- Definisjoner for flere form-grupper som inneholder inndatafelt for kundeegenskaper. -->
     <div class="form-group">
@@ -49,15 +46,13 @@
     </div>
 
     <div class="form-group">
-        <label asp-for="Registrert" class="control-label"></label> <!-- Etiketten for Registrert-inputfeltet. -->
-        <input asp-for="Registrert" class="form-control" /> <!-- Inputfeltet for Registrert med CSS-klassen "form-control". -->
-        <span asp-validation-for="Registrert" class="text-danger"></span> <!-- Viser valideringsfeil for Registrert, hvis noen. -->
-    </div>
-
-    <div class="form-group">
         <!-- Knapp for å lagre kundeinformasjonen. -->
         <input type="submit" value="Lagre" class="btn btn-primary" /> 
         <!-- Knapp for å avbryte redigeringen og gå tilbake til forrige side. -->
         <button type="button" class="btn btn-secondary" onclick="history.back()">Avbryt</button> 
     </div>
 </form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

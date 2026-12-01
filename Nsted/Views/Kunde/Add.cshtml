@@ -1,7 +1,7 @@
 ﻿<!-- Legge til ny kunde siden. -->
 
 <!-- Definerer modellen for dette Razor-viewet som et Kunde-objekt. -->
-@model Nsted.Models.Kunde 
+@model Nsted.Models.KundeViewModel 
 
 @{
     <!-- Setter tittelvisningen til "Legg til kunde". -->
@@ -21,11 +21,13 @@
                 <label for="Fornavn" class="form-label">Fornavn:</label> <!-- Etiketten for Fornavn-inputfeltet. -->
                 <!-- Inputfeltet for Fornavn med CSS-klassen "form-control". -->
                 <input asp-for="Fornavn" class="form-control" id="Fornavn" required />  <!-- Required attributtet sørger for at feltet ikke kan være tomt når det sendes inn. -->
+                <span asp-validation-for="Fornavn" class="text-danger"></span>
             </div>
             <div class="col-md-6">
                 <label for="Etternavn" class="form-label">Etternavn:</label> <!-- Etiketten for Etternavn-inputfeltet. -->
                 <!-- Inputfeltet for Etternavn. -->
                 <input asp-for="Etternavn" class="form-control" id="Etternavn" required />  
+                <span asp-validation-for="Etternavn" class="text-danger"></span>
             </div>
         </div>
 
@@ -34,11 +36,13 @@
                 <label for="Telefon" class="form-label">Telefon:</label> <!-- Etiketten for Telefon-inputfeltet. -->
                 <!-- Inputfeltet for Telefon.  -->
                 <input asp-for="Telefon" class="form-control" id="Telefon" required /> 
+                <span asp-validation-for="Telefon" class="text-danger"></span>
             </div>
             <div class="col-md-6">
                 <label for="Email" class="form-label">Email:</label> <!-- Etiketten for Email-inputfeltet. -->
                 <!-- Inputfeltet for Email. -->
                 <input asp-for="Email" class="form-control" id="Email" required /> 
+                <span asp-validation-for="Email" class="text-danger"></span>
             </div>
         </div>
 
@@ -47,14 +51,7 @@
                 <label for="Adresse" class="form-label">Adresse:</label> <!-- Etiketten for Adresse-inputfeltet. -->
                 <!-- Inputfeltet for Adresse -->
                 <input asp-for="Adresse" class="form-control" id="Adresse" required /> 
-            </div>
-        </div>
-
-        <div class="row mb-3">
-            <div class="col-md-12">
-                <label for="Registrert" class="form-label">Registrert:</label> <!-- Etiketten for Registrert-inputfeltet. -->
-                <!-- Inputfeltet for Registrert. -->
-                <input asp-for="Registrert" class="form-control" id="Registrert" required />
+                <span asp-validation-for="Adresse" class="text-danger"></span>
             </div>
         </div>
 
@@ -67,3 +64,7 @@
     </form>
 </div>
 
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
