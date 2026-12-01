@@ -28,12 +28,22 @@ namespace Nsted.Controllers
 
         // Behandler forespørselen for å legge til en ny kunde.
         [HttpPost("ny")]
-        public IActionResult Add(Kunde kunde)
+        public IActionResult Add(KundeViewModel model)
         {
             if (!ModelState.IsValid)
             {
-                return View(kunde);
+                return View(model);
             }
+
+            var kunde = new Kunde
+            {
+                Fornavn = model.Fornavn,
+                Etternavn = model.Etternavn,
+                Telefon = model.Telefon,
+                Email = model.Email,
+                Adresse = model.Adresse,
+                Registrert = DateTime.Now
+            };
 
             nstedDbContext.Add(kunde);
             nstedDbContext.SaveChanges();
@@ -52,21 +62,23 @@ namespace Nsted.Controllers
                 return NotFound();
             }
 
-            return View(kunde);
+            return View(new KundeViewModel
+            {
+                Fornavn = kunde.Fornavn,
+                Etternavn = kunde.Etternavn,
+                Telefon = kunde.Telefon,
+                Email = kunde.Email,
+                Adresse = kunde.Adresse
+            });
         }
 
         // Behandler forespørselen for å oppdatere en eksisterende kunde.
         [HttpPost("{id:int}/rediger")]
-        public IActionResult Edit(int id, Kunde kunde)
+        public IActionResult Edit(int id, KundeViewModel model)
         {
-            if (id != kunde.KundeId)
-            {
-                return BadRequest();
-            }
-
             if (!ModelState.IsValid)
             {
-                return View(kunde);
+                return View(model);
             }
 
             var existingKunde = nstedDbContext.Kunder.FirstOrDefault(k => k.KundeId == id);
@@ -76,12 +88,11 @@ namespace Nsted.Controllers
             }
 
             // Oppdaterer eksisterende kundeinformasjon.
-            existingKunde.Fornavn = kunde.Fornavn;
-            existingKunde.Etternavn = kunde.Etternavn;
-            existingKunde.Telefon = kunde.Telefon;
-            existingKunde.Email = kunde.Email;
-            existingKunde.Adresse = kunde.Adresse;
-            existingKunde.Registrert = kunde.Registrert;
+            existingKunde.Fornavn = model.Fornavn;
+            existingKunde.Etternavn = model.Etternavn;
+            existingKunde.Telefon = model.Telefon;
+            existingKunde.Email = model.Email;
+            existingKunde.Adresse = model.Adresse;
 
             nstedDbContext.SaveChanges();
 
