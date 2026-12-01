@@ -43,6 +43,7 @@ public class AccountController : Controller
                 var claims = new List<Claim>
                 {
                     new Claim(ClaimTypes.Name, user.Email),
+                    new Claim(ClaimTypes.Role, user.Role),
                 };
 
                 var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
@@ -64,7 +65,7 @@ public class AccountController : Controller
         return View(model);
     }
 
-    [Authorize]
+    [Authorize(Roles = "Admin")]
     [HttpGet]
     public IActionResult Register()
     {
@@ -72,7 +73,7 @@ public class AccountController : Controller
         return View(new UserRegistrationModel());
     }
 
-    [Authorize]
+    [Authorize(Roles = "Admin")]
     [HttpPost]
     public async Task<IActionResult> Register(UserRegistrationModel model)
     {
@@ -83,25 +84,13 @@ public class AccountController : Controller
             {
                 // Hash passordet før lagring
                 var hashedPassword = _userService.HashPassword(model.Password);
-                var newUser = new User { Email = model.Email, PasswordHash = hashedPassword };
+                var newUser = new User { Email = model.Email, PasswordHash = hashedPassword, Role = "Ansatt" };
 
                 // Legg til den nye brukeren i databasen
                 _context.Users.Add(newUser);
                 await _context.SaveChangesAsync();
 
-                // Opprett en Claims-principal for innlogging
-                var claims = new List<Claim>
-                {
-                    new Claim(ClaimTypes.Name, newUser.Email),
-                };
-
-                var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
-                var principal = new ClaimsPrincipal(identity);
-
-                // Logg inn den nye brukeren
-                await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, principal);
-
-                // Redirect til hjemmesiden etter vellykket registrering
+                // Admin forblir innlogget - den nye brukeren logger inn selv senere.
                 return RedirectToAction("Homepage", "Home");
             }
             else
@@ -120,5 +109,12 @@ public class AccountController : Controller
         // Logg ut brukeren og redirect til innloggingssiden
         await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
         return RedirectToAction("Login");
+    }
+
+    // Vises når en innlogget bruker mangler riktig rolle (f.eks. en Ansatt som prøver å registrere brukere).
+    [HttpGet]
+    public IActionResult AccessDenied()
+    {
+        return View();
     }
 }

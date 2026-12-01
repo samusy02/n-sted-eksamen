@@ -41,19 +41,26 @@ builder.Services.AddControllersWithViews(options => options.Filters.Add(new Micr
 
 var app = builder.Build();
 
-// Ved oppstart: kjør databasemigrasjoner og opprett en standard admin-bruker hvis ingen brukere finnes.
+// Ved oppstart: kjør databasemigrasjoner og opprett standard admin-bruker (rolle Admin) hvis den ikke finnes.
 // Gjør at appen fungerer med en tom database (f.eks. i Docker). Innlogging er dokumentert i README.
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<NstedDbContext>();
     db.Database.Migrate();
 
-    if (!db.Users.Any())
+    var adminEmail = builder.Configuration["Admin:Email"] ?? "admin@nosted.no";
+    var admin = db.Users.FirstOrDefault(u => u.Email == adminEmail);
+    if (admin == null)
     {
         var userService = scope.ServiceProvider.GetRequiredService<UserService>();
-        var adminEmail = builder.Configuration["Admin:Email"] ?? "admin@nosted.no";
         var adminPassword = builder.Configuration["Admin:Password"] ?? "Admin12345";
-        db.Users.Add(new Nsted.Models.User { Email = adminEmail, PasswordHash = userService.HashPassword(adminPassword) });
+        db.Users.Add(new Nsted.Models.User { Email = adminEmail, PasswordHash = userService.HashPassword(adminPassword), Role = "Admin" });
+        db.SaveChanges();
+    }
+    else if (admin.Role != "Admin")
+    {
+        // Admin-brukeren fra før rollene ble innført får Admin-rollen.
+        admin.Role = "Admin";
         db.SaveChanges();
     }
 }
