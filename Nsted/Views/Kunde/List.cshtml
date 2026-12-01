@@ -10,6 +10,14 @@
     </head>
 <h1>Kundeoversikt</h1>
 
+<!-- Søk i kunder. GET-skjema fordi søk bare leser data (søket havner i URL-en: /kunder?sok=...). -->
+<!-- @ViewData["Sok"] HTML-kodes automatisk av Razor, så skript i søketeksten blir ikke kjørt (XSS-beskyttelse). -->
+<form method="get" asp-action="List" class="d-flex gap-2 mb-3" style="max-width: 500px;">
+    <input type="text" name="sok" value="@ViewData["Sok"]" class="form-control" placeholder="Søk på navn eller e-post" />
+    <button type="submit" class="btn btn-primary">Søk</button>
+    <a asp-action="List" class="btn btn-secondary">Nullstill</a>
+</form>
+
 <!--  Oppretter en HTML-tabell -->
 <table class="table">
     <thead>
