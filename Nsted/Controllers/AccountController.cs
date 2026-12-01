@@ -64,7 +64,7 @@ public class AccountController : Controller
         return View(model);
     }
 
-    [AllowAnonymous]
+    [Authorize]
     [HttpGet]
     public IActionResult Register()
     {
@@ -72,7 +72,7 @@ public class AccountController : Controller
         return View(new UserRegistrationModel());
     }
 
-    [AllowAnonymous]
+    [Authorize]
     [HttpPost]
     public async Task<IActionResult> Register(UserRegistrationModel model)
     {
