@@ -15,13 +15,6 @@
     <p><strong>Melding:</strong> @Model.ErrorMessage</p>
 }
 
-<!-- Viser stakkspor hvis tilgjengelig -->
-@if (!string.IsNullOrEmpty(Model.StackTrace))
-{
-    <p><strong>Stakkspor:</strong></p>
-    <pre>@Model.StackTrace</pre>
-}
-
 <!-- Viser forespørsels-ID hvis tilgjengelig -->
 @if (Model.ShowRequestId)
 {
@@ -30,21 +23,4 @@
     </p>
 }
 
-<!-- Viser melding om indre unntak hvis tilgjengelig -->
-@if (!string.IsNullOrEmpty(Model.InnerExceptionMessage))
-{
-    <p><strong>Melding om indre unntak:</strong> @Model.InnerExceptionMessage</p>
-}
-
-<!-- Viser informasjon om utviklingsmodus -->
-<h3>Utviklingsmodus</h3>
-<p>
-    Å bytte til <strong>Utviklings</strong> miljø vil vise mer detaljert informasjon om feilen som oppstod.
-</p>
-<p>
-    <strong>Utviklingsmiljøet bør ikke aktiveres for distribuerte applikasjoner.</strong>
-    Det kan føre til at sensitive opplysninger fra unntak blir vist for sluttbrukere.
-    For lokal feilsøking, aktiver <strong>Utviklings</strong> miljøet ved å sette miljøvariabelen <strong>ASPNETCORE_ENVIRONMENT</strong> til <strong>Utvikling</strong>
-    og start appen på nytt.
-</p>
 

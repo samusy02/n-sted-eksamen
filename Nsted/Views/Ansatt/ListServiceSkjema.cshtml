@@ -60,7 +60,7 @@
                     </form>
 
                     <!-- Skjema for å fullføre servicen. -->
-                    <form method="post" action="@Url.Action("FullførService", "Ansatt", new { id = serviceskjema.ServiceSkjemaId })"
+                    <form method="post" asp-controller="Ansatt" asp-action="FullførService" asp-route-id="@serviceskjema.ServiceSkjemaId"
                           onsubmit="return confirmCompletion('@serviceskjema.ServiceSkjemaId');">
                         <!-- Knapp for å sette servicen som fullført. -->
                         <button type="submit" class="btn btn-success">Fullfør</button>

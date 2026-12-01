@@ -17,11 +17,13 @@
         <!-- Email Input Field: Felt for brukerens e-postadresse -->
         <div class="form-outline mb-2">
             <input asp-for="Email" type="email" class="form-input" placeholder="Oppgi en gyldig e-post adresse" />
+            <span asp-validation-for="Email" class="text-danger"></span>
         </div>
 
         <!-- Password Input Field: Felt for brukerens passord -->
         <div class="form-outline mb-1">
             <input asp-for="Password" type="password" class="form-input" placeholder="Oppgi Passord" />
+            <span asp-validation-for="Password" class="text-danger"></span>
         </div>
 
         <!-- Bekreft Passord Input Felt: Felt for bekreftelse av passord -->
@@ -42,3 +44,7 @@
     </form>
 
 </div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
