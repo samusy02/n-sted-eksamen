@@ -41,6 +41,23 @@ builder.Services.AddControllersWithViews(options => options.Filters.Add(new Micr
 
 var app = builder.Build();
 
+// Ved oppstart: kjør databasemigrasjoner og opprett en standard admin-bruker hvis ingen brukere finnes.
+// Gjør at appen fungerer med en tom database (f.eks. i Docker). Innlogging er dokumentert i README.
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<NstedDbContext>();
+    db.Database.Migrate();
+
+    if (!db.Users.Any())
+    {
+        var userService = scope.ServiceProvider.GetRequiredService<UserService>();
+        var adminEmail = builder.Configuration["Admin:Email"] ?? "admin@nosted.no";
+        var adminPassword = builder.Configuration["Admin:Password"] ?? "Admin12345";
+        db.Users.Add(new Nsted.Models.User { Email = adminEmail, PasswordHash = userService.HashPassword(adminPassword) });
+        db.SaveChanges();
+    }
+}
+
 
 // Legger til sikkerhetsheadere for beskyttelse mot webangrep.
 app.Use(async (context, next) =>
