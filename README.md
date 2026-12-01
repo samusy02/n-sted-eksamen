@@ -96,27 +96,27 @@ Etter innlogging kommer brukeren til forsiden. Navigasjonsmenyen øverst har fir
 
 ```text
 Innlogging (/Account/Login)
-   └── Forside (/Home/Homepage)
+   └── Forside – «Administrativ side» (/Home/Homepage)
          ├── Service
-         │     ├── Registrering av ny kunde + serviceordre         (/Ansatt/Registrering)
-         │     ├── Registrering for eksisterende kunde             (/Ansatt/EksisterendeKunde)
-         │     └── Serviceskjema (ny kunde / eksisterende kunde)   (/Ansatt/NyKundeService, /Ansatt/NyService)
-         ├── Lagerbeholdning                                        (/Home/Lagerbeholdning) – ikke ferdig, se Videre arbeid
+         │     ├── Registrering          – registrer ny kunde eller eksisterende kunde + serviceordre
+         │     ├── Nytt Serviceskjema    – serviceskjema for ny eller eksisterende kunde
+         │     └── Ferdige Ordrer        – liste over fullførte ordrer
+         ├── Lagerbeholdning             – ikke ferdig, se Videre arbeid
          ├── Arbeidsdokumenter
-         │     ├── Liste over registreringer → vis / rediger / slett
-         │     ├── Liste over serviceskjemaer → vis / rediger / slett / fullfør
-         │     └── Fullførte ordrer
-         └── Kundebehandling
-               ├── Legg til kunde      (/kunder/ny)
-               └── Kundeoversikt       (/kunder) – søk, rediger (/kunder/{id}/rediger), slett
+         │     ├── Registrering skjema   – liste over registreringer → vis / rediger / slett
+         │     └── Service skjema        – liste over serviceskjemaer → vis / rediger / slett / fullfør
+         ├── Kundebehandling
+         │     ├── Legg til kunde        (/kunder/ny)
+         │     └── Liste over kunder     (/kunder) – søk, rediger, slett
+         └── Brukerikon (øverst til høyre) – innlogget bruker og «Logg ut»
 ```
 
 ### Typisk arbeidsflyt
 
 1. **Kunde kommer inn med utstyr:** *Service → Registrering*. Fyll inn kunde og serviceordre (eller velg eksisterende kunde). Ordrenummer genereres med knappen i skjemaet.
-2. **Mekaniker utfører service:** *Service → Serviceskjema*. Registrer reparasjon, brukte deler, arbeidstimer og signaturer.
-3. **Oppfølging:** *Arbeidsdokumenter*. Se, rediger eller slett registreringer og serviceskjemaer.
-4. **Ferdig:** trykk **Fullfør** på et serviceskjema. Skjemaet flyttes til *Fullførte ordrer*.
+2. **Mekaniker utfører service:** *Service → Nytt Serviceskjema*. Registrer reparasjon, brukte deler, arbeidstimer og signaturer.
+3. **Oppfølging:** *Arbeidsdokumenter → Registrering skjema / Service skjema*. Se, rediger eller slett.
+4. **Ferdig:** trykk **Fullfør** på et serviceskjema. Ordren flyttes til *Service → Ferdige Ordrer*.
 5. **Kunderegister:** *Kundebehandling*. Legg til, søk, rediger og slett kunder.
 
 ### Skjemaer og validering
@@ -270,6 +270,8 @@ Gjennomført i nettleser (Safari, macOS) 01.12.2026, både med `dotnet run` og m
 | 10 | Uinnlogget bruker åpner `/kunder` | Sendes til innloggingssiden | Bestått |
 | 11 | `docker compose up --build` med tom database | Tabeller opprettes, admin kan logge inn | Bestått |
 | 12 | Appen kjører med databasepassord fra user secrets (ikke `appsettings.json`) | Kundelisten lastes | Bestått |
+| 13 | *Service → Registrering*: trykk «Generer Ordrenummer» | Et unikt ordrenummer fylles inn | Bestått (etter rettelse fra POST til GET) |
+| 14 | Fyll ut og send inn registrering (i Docker) | Registreringen vises under *Arbeidsdokumenter → Registrering skjema* | Bestått |
 
 ### Kontinuerlig integrasjon
 
@@ -359,6 +361,7 @@ Videreutvikling av 2023-versjonen (se pull requests #12–#20 for detaljer):
 - **Unik indeks på ordrenummer** for å hindre duplikater ved samtidige forespørsler.
 - **Lagerbeholdning:** venter på API fra Nøsted.
 - **Data Protection-nøkler** lagres i containeren. De bør lagres i et volum slik at brukere ikke logges ut når containeren bygges på nytt.
+- **Datoformat i Docker:** containeren bruker standard (engelsk) kultur, så datoer vises som `12/02/2026`. Appen bør settes til norsk kultur (`nb-NO`) med `RequestLocalization`.
 - **HTTPS i Docker** (sertifikat eller reverse proxy) for produksjon.
 - **Brukervennlighetstesting** med reelle brukere fra Nøsted.
 
