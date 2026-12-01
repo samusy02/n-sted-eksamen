@@ -96,7 +96,7 @@ namespace Nsted.Controllers
         }
 
         // Generer en unik ordrenummer
-        [HttpPost]
+        [HttpGet]
         public IActionResult GenerateUniqueOrderNumber()
         {
             int uniqueOrderNumber;
