@@ -1,0 +1,8 @@
+@{
+    ViewData["Title"] = "Ingen tilgang";
+}
+
+<!-- Vises når brukeren er innlogget, men mangler rollen som kreves (se [Authorize(Roles = "Admin")]). -->
+<h1 class="text-danger">Ingen tilgang</h1>
+<p class="text-light">Du har ikke tilgang til denne siden. Bare brukere med rollen <strong>Admin</strong> kan registrere nye brukere.</p>
+<a asp-controller="Home" asp-action="Homepage" class="btn btn-primary">Til forsiden</a>

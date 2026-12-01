@@ -110,4 +110,11 @@ public class AccountController : Controller
         await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
         return RedirectToAction("Login");
     }
+
+    // Vises når en innlogget bruker mangler riktig rolle (f.eks. en Ansatt som prøver å registrere brukere).
+    [HttpGet]
+    public IActionResult AccessDenied()
+    {
+        return View();
+    }
 }
