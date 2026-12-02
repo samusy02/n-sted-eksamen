@@ -84,7 +84,7 @@ Applikasjonen har to roller, lagret i kolonnen `Role` i tabellen `Users`:
 | **Ansatt** | Kundebehandling, service, arbeidsdokumenter og lagerbeholdning |
 
 - **Forhåndsdefinert bruker:** `admin@nosted.no` / `Admin12345` (rolle Admin) opprettes automatisk ved første oppstart. E-post og passord kan endres med miljøvariabler (se [Konfigurasjon](#konfigurasjon)).
-- **Nye brukere** opprettes av en innlogget admin via `/Account/Register` (krever gyldig e-post og passord på minst 8 tegn). Nye brukere får rollen **Ansatt**.
+- **Nye brukere** opprettes av en innlogget admin via brukerikonet → «Registrer ny bruker» (`/Account/Register`) (krever gyldig e-post og passord på minst 8 tegn). Nye brukere får rollen **Ansatt**.
 - Det finnes ingen åpen selvregistrering. En ansatt som prøver å åpne registreringssiden, får siden «Ingen tilgang».
 - Uinnloggede brukere sendes til innloggingssiden for alle sider unntatt innlogging.
 
@@ -108,7 +108,7 @@ Innlogging (/Account/Login)
          ├── Kundebehandling
          │     ├── Legg til kunde        (/kunder/ny)
          │     └── Liste over kunder     (/kunder) – søk, rediger, slett
-         └── Brukerikon (øverst til høyre) – innlogget bruker og «Logg ut»
+         └── Brukerikon (øverst til høyre) – innlogget bruker, «Logg ut» og «Registrer ny bruker» (bare Admin)
 ```
 
 ### Typisk arbeidsflyt
@@ -361,7 +361,7 @@ Videreutvikling av 2023-versjonen (se pull requests #12–#20 for detaljer):
 - **Unik indeks på ordrenummer** for å hindre duplikater ved samtidige forespørsler.
 - **Lagerbeholdning:** venter på API fra Nøsted.
 - **Data Protection-nøkler** lagres i containeren. De bør lagres i et volum slik at brukere ikke logges ut når containeren bygges på nytt.
-- **Datoformat i Docker:** containeren bruker standard (engelsk) kultur, så datoer vises som `12/02/2026`. Appen bør settes til norsk kultur (`nb-NO`) med `RequestLocalization`.
+- **Datoformat i Docker:** containeren bruker standard (engelsk) kultur, så datoer vises som `12/02/2026`, og klokkeslett vises i UTC (én time bak norsk tid). Appen bør settes til norsk kultur (`nb-NO`) med `RequestLocalization`.
 - **HTTPS i Docker** (sertifikat eller reverse proxy) for produksjon.
 - **Brukervennlighetstesting** med reelle brukere fra Nøsted.
 
