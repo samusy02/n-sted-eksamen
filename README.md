@@ -234,7 +234,7 @@ Kjør alle testene fra rotmappen (krever .NET 10 SDK):
 dotnet test
 ```
 
-**Resultat 01.12.2026: 13 av 13 tester består.** Testene kjøres også automatisk i GitHub Actions på hver pull request.
+**Resultat 02.12.2026: 18 av 18 tester består.** Testene kjøres også automatisk i GitHub Actions på hver pull request.
 
 | Testklasse | Mål | Logikk | Resultat |
 |---|---|---|---|
@@ -251,6 +251,12 @@ dotnet test
 | – riktig passord verifiseres | | | Bestått |
 | – feil passord avvises | | | Bestått |
 | – samme passord gir ulik hash | BCrypt bruker tilfeldig salt | | Bestått |
+| `KundeControllerTester` (5 tester) | Sikre at kontrolleren håndterer skjemaer riktig | Kaller `KundeController` direkte med en EF Core InMemory-database (ingen MariaDB nødvendig) | Bestått |
+| – ugyldig skjema | Skjemaet vises igjen, ingenting lagres | `ModelState.AddModelError` simulerer feilet validering | Bestått |
+| – gyldig skjema | Kunden lagres, `Registrert` settes av serveren, sendes til listen | | Bestått |
+| – rediger kunde som ikke finnes | Gir 404 Not Found | | Bestått |
+| – rediger kunde | Skjemafelt oppdateres, `Registrert` beholdes (beskyttelse mot overposting) | | Bestått |
+| – liste uten søk | Viser alle kunder | Søket med rå SQL testes manuelt (test 5–6), fordi InMemory ikke støtter SQL | Bestått |
 
 ### Manuelle funksjons- og sikkerhetstester
 
