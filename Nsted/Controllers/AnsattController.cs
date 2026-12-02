@@ -56,6 +56,7 @@ namespace Nsted.Controllers
         [HttpPost]
         public IActionResult NyKundeOgRegistrering(Kunde kunde, Registrering registrering)
         {
+            kunde.Registrert = DateTime.Now; // Registreringstid settes av serveren, ikke fra skjemaet
             nstedDbContext.Kunder.Add(kunde);
             nstedDbContext.SaveChanges(); // Lagre kunden for å få KundeId
 
@@ -113,6 +114,7 @@ namespace Nsted.Controllers
         [HttpPost]
         public IActionResult NyKundeOgService(Kunde kunde, ServiceSkjema serviceSkjema)
         {
+            kunde.Registrert = DateTime.Now; // Registreringstid settes av serveren, ikke fra skjemaet
             nstedDbContext.Kunder.Add(kunde);
             nstedDbContext.SaveChanges();
 
