@@ -273,6 +273,33 @@ Gjennomført i nettleser (Safari, macOS) 01.12.2026, både med `dotnet run` og m
 | 13 | *Service → Registrering*: trykk «Generer Ordrenummer» | Et unikt ordrenummer fylles inn | Bestått (etter rettelse fra POST til GET) |
 | 14 | Fyll ut og send inn registrering (i Docker) | Registreringen vises under *Arbeidsdokumenter → Registrering skjema* | Bestått |
 
+### Brukervennlighetstest
+
+Gjennomført 02.12.2026 med én testperson som ikke var involvert i prosjektet. Testpersonen fikk fem oppgaver og løste dem uten hjelp, mens vi observerte og noterte kommentarer.
+
+| # | Oppgave | Resultat |
+|---|---|---|
+| 1 | Logg inn som admin | Løst uten problemer |
+| 2 | Legg til en ny kunde | Løst uten problemer |
+| 3 | Finn kunden med søket og endre adressen | Løst uten problemer |
+| 4 | Registrer en serviceordre for en ny kunde (med ordrenummer) | Løst uten problemer |
+| 5 | Finn registreringen under *Arbeidsdokumenter* | Løst uten problemer |
+
+**Tilbakemeldinger fra testpersonen**
+- Positivt: likte designet og syntes siden var oversiktlig.
+- Var usikker på om applikasjonen er for ansatte eller for kunder.
+- Forsto ikke helt arbeidsprosessen for ansatte (registrering → serviceskjema → fullført ordre).
+- Syntes det var rart å måtte fylle inn når servicen er ferdig allerede når serviceordren tas imot.
+
+**Funn og tiltak**
+
+| Funn | Tiltak |
+|---|---|
+| Kunde opprettet via *Service → Registrering* fikk registreringstid 01/01/0001 (denne veien satte ikke Registrert) | **Rettet:** serveren setter nå Registrert også her |
+| Uklart hvem applikasjonen er for | Videre arbeid: tekst på innloggingssiden om at dette er et internt system for ansatte |
+| Arbeidsprosessen var uklar | Beskrevet under Typisk arbeidsflyt. Videre arbeid: veiledning i appen |
+| «Service ferdig» må fylles ut ved mottak | Videre arbeid: gjøre feltet valgfritt ved registrering |
+
 ### Kontinuerlig integrasjon
 
 `.github/workflows/dotnet.yml` kjører på hver push og pull request mot `master`: `dotnet restore` → `dotnet build` → `dotnet test` → `docker build`. Pull requests merges først når sjekken er grønn.
